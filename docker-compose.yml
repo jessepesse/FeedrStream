@@ -1,6 +1,8 @@
 services:
   app:
-    build: .
+    image: ghcr.io/jessepesse/feedrstream-app:latest
+    # Uncomment below to build locally for development:
+    # build: .
     ports:
       - "8000:8000"
     volumes:
@@ -17,9 +19,11 @@ services:
       - player
 
   cron:
-    build:
-      context: .
-      dockerfile: Dockerfile.cron
+    image: ghcr.io/jessepesse/feedrstream-cron:latest
+    # Uncomment below to build locally for development:
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile.cron
     environment:
       - APP_URL=http://app:8000
     depends_on:

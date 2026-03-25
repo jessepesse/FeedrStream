@@ -10,9 +10,9 @@ FeedrStream fetches your YouTube subscriptions via RSS and plays videos directly
 
 **Player & Streaming**
 - Ad-free, tracking-free playback via `yt-dlp` stream proxy
-- DASH and HLS support with automatic format fallback
-- On-the-fly HEVC HLS transcoding for iOS and Apple TV (FFmpeg)
-- Auto-marks videos as watched; manual toggle in player
+- HLS transcoding for iOS and Apple TV (FFmpeg) with format fallback
+- Universal MP4 stream endpoint for broad device compatibility
+- Backend tracks watched status; manual toggle in player
 
 **Subscription Management**
 - Add channels by `@handle`, full YouTube URL, or channel ID
