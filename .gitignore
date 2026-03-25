@@ -1,0 +1,46 @@
+# Env vars
+.env
+.env.*.local
+.env.local
+
+# Node
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Project specifics
+data/
+*.db
+logs/
+.swarm/
+
+# Next.js (dead code — do not commit)
+.next/
+out/
+
+# Local dev overrides
+docker-compose.override.yml
+
+# Build artifacts
+*.tsbuildinfo
+
+# Testing
+/coverage
+tilaukset.csv

@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/feedrstream.db
+      - PLAYER_URL=http://player:5000
+      # Optional tuning:
+      # - CLEANUP_WATCHED_DAYS=3
+      # - CLEANUP_OLD_DAYS=90
+      # - SYNC_WINDOW_DAYS=14
+    restart: always
+    depends_on:
+      - player
+
+  cron:
+    build:
+      context: .
+      dockerfile: Dockerfile.cron
+    environment:
+      - APP_URL=http://app:8000
+    depends_on:
+      - app
+    restart: always
+
+  player:
+    image: matszwe02/ytdlp_web_player
+    environment:
+      - APP_TITLE=FeedrStream Player
+      - THEME_COLOR=#ffffff
+      - GENERATE_SPRITE_BELOW=1800
+      - AMOLED_BG=true
+    restart: unless-stopped
