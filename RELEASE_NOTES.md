@@ -1,36 +1,49 @@
-# FeedrStream v1.0.0
+# FeedrStream v0.1.0
 
-## 🎉 Overview
+Welcome to the first public release of **FeedrStream** — a lightweight, self-hosted YouTube subscription manager and player.
 
-Welcome to the initial public release of **FeedrStream v1.0.0**! 
+## What is FeedrStream?
 
-FeedrStream is a lightweight, self-hosted YouTube subscription manager and player. It marries seamless YouTube RSS syncing with direct, ad-free, and tracking-free playback via a robust backend `yt-dlp` proxy. It is designed to be deployed effortlessly via Docker Compose.
+FeedrStream fetches your YouTube subscriptions via RSS and plays videos directly using `yt-dlp`, with no ads, no tracking, and no pre-downloading. It runs entirely on your own hardware via Docker Compose.
 
-## 🚀 Key Features
+## Key Features
 
-### ✨ Player & Proxy
-- **Cinematic Native Player**: A highly customizable, native video player designed for a distraction-free "Cinema Mode" experience.
-- **Ad-Free Proxy Streaming**: Integrates `matszwe02/ytdlp_web_player` as an encapsulated Docker service, ensuring streaming completely bypasses standard tracking parameters.
+**Player & Streaming**
+- Ad-free, tracking-free playback via `yt-dlp` stream proxy
+- DASH and HLS support with automatic format fallback
+- On-the-fly HEVC HLS transcoding for iOS and Apple TV (FFmpeg)
+- Auto-marks videos as watched; manual toggle in player
 
-### ⚙️ Backend & Automation
-- **Automated Sync**: A dedicated cron service fetches your subscriptions via YouTube RSS every 15 minutes.
-- **Self-Healing**: The cron service automatically updates `yt-dlp` nightly, preventing breaking changes from upstream YouTube APIs.
-- **Local Media Server Integration**: Send 4K video downloads directly to your local media library for offline archiving with a single click.
+**Subscription Management**
+- Add channels by `@handle`, full YouTube URL, or channel ID
+- Import all subscriptions at once from Google Takeout (CSV or JSON)
+- Videos sync automatically every 15 minutes via background cron
+- Manual sync button on the Videos page
 
-### 🔧 Performance
-- **Hardware Transcoding**: NVENC HLS is fully optimized for smooth, stutter-free streaming on Apple devices (iOS/Apple TV).
-- **Vite SPA Frontend**: Extremely fast and responsive React frontend leveraging Vite.
+**Reliability & Observability**
+- Retry logic and format fallback chains for resilient streaming
+- `/api/health` endpoint with yt-dlp version and uptime
+- `/api/errors` endpoint with recent warning/error log
+- `yt-dlp` updates automatically every night
 
-## 🛠️ Installation
+## Installation
 
 ```bash
-git clone https://github.com/yourusername/FeedrStream.git
+git clone https://github.com/jessepesse/FeedrStream.git
 cd FeedrStream
-docker compose up -d --build
+docker compose up -d
 ```
 
-Access the web interface at `http://localhost:8000`. Set up your subscriptions by uploading your Google Takeout `subscriptions.csv` on the `/channels` page.
+Open `http://localhost:8000` and add your first channel on the `/channels` page.
 
-## 📄 Licensing
+## Architecture
 
-FeedrStream relies heavily on open-source libraries, most notably `ytdlp_web_player`, and is publicly released under the **GNU General Public License v2.0 (GPL-2.0)**.
+| Service | Description |
+|---------|-------------|
+| `app` | FastAPI backend + Vite SPA (port 8000) |
+| `cron` | RSS sync (15 min) + yt-dlp update (nightly) |
+| `player` | yt-dlp web player proxy |
+
+## License
+
+GPL-2.0 — see [LICENSE](LICENSE).
