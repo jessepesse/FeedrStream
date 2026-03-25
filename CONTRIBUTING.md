@@ -26,7 +26,10 @@ Enhancement suggestions are welcome! Please open an issue to discuss your idea b
 5. Issues a pull request with a clear description of the problem your PR solves and the changes it introduces.
 
 ## Development Setup
-Check the `README.md` for instructions on setting up the local development environment.
+
+**Requirements:** Node.js 20+, Python 3.11+, Docker.
+
+Check the `README.md` for full instructions on setting up the local development environment.
 
 ## License
 By contributing to FeedrStream, you agree that your contributions will be licensed under its GNU General Public License v2.0 (GPL-2.0).

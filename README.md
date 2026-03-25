@@ -30,6 +30,8 @@ FeedrStream packages `ytdlp_web_player` as an independent Docker service and emb
 
 ## Installation
 
+**Requirements:** Docker and Docker Compose.
+
 1. Clone the repository and start via Docker Compose:
    ```bash
    git clone https://github.com/jessepesse/FeedrStream.git
@@ -38,6 +40,12 @@ FeedrStream packages `ytdlp_web_player` as an independent Docker service and emb
    ```
 
 2. Open `http://localhost:8000`
+
+> **Security note:** FeedrStream has no built-in authentication. It is intended for use on a local network or behind a VPN (e.g. Tailscale). Do not expose port 8000 directly to the internet without adding authentication (e.g. a reverse proxy with Basic Auth or Authelia).
+
+## Data Persistence
+
+All data is stored in the `./data` directory (mounted as a Docker volume). To back up your subscriptions and watch history, back up this folder. To reset FeedrStream, delete `./data/feedrstream.db`.
 
 ## Configuration
 
@@ -95,21 +103,23 @@ Videos sync automatically every 15 minutes. You can also trigger a sync manually
 
 ## Development
 
-To build the Docker images locally or run the project natively:
+**Requirements:** Node.js 20+, Python 3.11+, Docker.
 
 ```bash
 # Build Docker images locally
 docker compose up -d --build
 
 # Run natively (without Docker)
-# Install dependencies
 npm install
 pip install -r backend/requirements.txt
 
-# Run dev server
+# Run backend dev server (port 8000)
+uvicorn backend.main:app --reload --port 8000
+
+# Run frontend dev server (port 3000, proxies /api to 8000)
 npm run dev
 
-# Run tests
+# Run backend tests
 pytest backend/tests/ -v
 ```
 

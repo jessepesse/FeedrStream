@@ -15,9 +15,11 @@ Security is a high priority for FeedrStream, especially since it acts as a proxy
 
 If you discover a security vulnerability within FeedrStream, please **DO NOT** open a public issue. 
 
-Instead, please report it privately:
-1. Check if the project owner has enabled GitHub Private Vulnerability Reporting on the repository (Security -> Advisories -> Report a vulnerability).
-2. If private reporting is not enabled, please reach out to the repository owner directly to disclose the issue privately.
+Instead, please report it privately via **GitHub Private Vulnerability Reporting**:
+1. Go to the repository on GitHub.
+2. Click **Security** → **Advisories** → **Report a vulnerability**.
+
+This ensures the report is visible only to maintainers until a fix is released.
 
 We will try to acknowledge receipt of the vulnerability within 48 hours and work on patching it promptly. When the patch is ready, we will release an updated GHCR image and a GitHub security advisory.
 

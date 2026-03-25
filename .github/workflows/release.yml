@@ -21,8 +21,8 @@ jobs:
       - name: Release Note Generator
         id: generate_changelog
         run: |
-          # A simple script to extract the latest release notes from CHANGELOG.md
-          # It assumes the CHANGELOG.md starts with "## [vX.Y.Z]"
+          # Extract the latest release notes from CHANGELOG.md
+          # Matches any section starting with "## [" (e.g. "## [0.1.0] - 2026-03-25")
           awk '/^## \[/{if(p)exit;p=1;print;next} p' CHANGELOG.md > temp_release_notes.md
           echo "Generated release notes:"
           cat temp_release_notes.md
