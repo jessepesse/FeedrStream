@@ -23,7 +23,7 @@ Enhancement suggestions are welcome! Please open an issue to discuss your idea b
 2. Ensure your code follows the existing style and architecture (FastAPI backend + Vite React frontend).
 3. If you've modified the backend, verify no security vulnerabilities are introduced (particularly regarding `yt-dlp` or proxy endpoints).
 4. Update the `README.md` and documentation if you are adding or changing features.
-5. Issues a pull request with a clear description of the problem your PR solves and the changes it introduces.
+5. Submit a pull request with a clear description of the problem your PR solves and the changes it introduces.
 
 ## Development Setup
 

@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Initial Public Release**: Lightweight, locally hosted YouTube subscription manager and player.
-- **Native Video Player**: React-based video player with direct yt-dlp stream proxy, DASH/HLS support, and watch progress tracking.
+- **Native Video Player**: React-based video player with direct yt-dlp stream proxy and HLS transcoding for Apple devices.
 - **yt-dlp Web Player**: `matszwe02/ytdlp_web_player` as a dedicated Docker service for ad-free, tracking-free stream resolution.
 - **Background Sync Cron**: Dedicated cron service syncs new RSS videos every 15 minutes and updates `yt-dlp` nightly.
 - **HLS HEVC Transcoding**: On-the-fly FFmpeg transcoding for Apple device streaming (iOS, Apple TV).
@@ -21,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Error Tracking**: `/api/errors` endpoint with an in-memory ring buffer of recent warnings and errors.
 - **Proxy Endpoint**: Domain-whitelisted `/api/proxy` for secure client-side stream fetching.
 - **Infinite Scroll**: Video grid with IntersectionObserver-based pagination.
-- **Watch State**: Auto-marks videos as watched after 30 seconds; manual toggle available in player.
+- **Watch State**: Backend tracks watched status; manual toggle available in player.
 
 ### Community & Governance
 - `CONTRIBUTING.md` with code of conduct and PR process.

@@ -31,7 +31,7 @@ export default function Channels() {
 
     const handleAddChannel = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (!newId || !newName) return;
+        if (!newId) return;
 
         setIsLoading(true);
         try {

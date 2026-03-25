@@ -93,13 +93,6 @@ Videos sync automatically every 15 minutes. You can also trigger a sync manually
 | `GET /api/stream?v=ID` | Resolve video stream |
 | `GET /api/stream/mp4?v=ID` | Universal MP4 stream (remuxed) |
 
-### Keyboard Shortcuts (Player)
-| Key | Action |
-|-----|--------|
-| `Space` / `k` | Play / Pause |
-| `f` | Fullscreen |
-| `j` / `l` | Seek ±10s |
-| `m` | Mute |
 
 ## Development
 
@@ -120,7 +113,7 @@ uvicorn backend.main:app --reload --port 8000
 npm run dev
 
 # Run backend tests
-pytest backend/tests/ -v
+PYTHONPATH=. pytest backend/tests/ -v
 ```
 
 ## Community & Governance
