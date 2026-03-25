@@ -30,11 +30,11 @@ FeedrStream packages `ytdlp_web_player` as an independent Docker service and emb
 
 ## Installation
 
-1. Clone and start:
+1. Clone the repository and start via Docker Compose:
    ```bash
-   git clone https://github.com/yourusername/FeedrStream.git
+   git clone https://github.com/jessepesse/FeedrStream.git
    cd FeedrStream
-   docker compose up -d --build
+   docker compose up -d
    ```
 
 2. Open `http://localhost:8000`
@@ -53,16 +53,23 @@ Environment variables (set in `docker-compose.yml`):
 
 ## Usage
 
+### Add Channels
+Go to `/channels` and add channels in any of these formats:
+- YouTube handle: `@veritasium`
+- Full URL: `https://www.youtube.com/@veritasium`
+- Channel ID: `UCHnyfMqiRRG1u-2MsSQLbXA`
+
+The channel name is resolved automatically when using a handle or URL.
+
 ### Import Subscriptions
 1. Download YouTube subscriptions from Google Takeout (`subscriptions.csv` or `subscriptions.json`)
 2. Go to `/channels` page
 3. Upload the file using the form
 
 ### Video Sync
-Videos sync automatically every 15 minutes. Force sync manually:
-```bash
-curl -X POST http://localhost:8000/api/videos/sync
-```
+Videos sync automatically every 15 minutes. You can also trigger a sync manually:
+- Click the **Sync** button on the Videos page
+- Or via API: `curl -X POST http://localhost:8000/api/videos/sync`
 
 ### API Endpoints
 
@@ -71,7 +78,8 @@ curl -X POST http://localhost:8000/api/videos/sync
 | `GET /api/health` | System health + yt-dlp status |
 | `GET /api/errors` | Recent errors for monitoring |
 | `GET /api/channels` | List subscribed channels |
-| `POST /api/channels` | Add a channel |
+| `POST /api/channels` | Add a channel (ID, @handle, or URL) |
+| `DELETE /api/channels/{id}` | Remove a channel |
 | `GET /api/videos` | List videos (pagination, filters) |
 | `POST /api/videos/sync` | Trigger video sync |
 | `GET /api/stream?v=ID` | Resolve video stream |
@@ -87,7 +95,13 @@ curl -X POST http://localhost:8000/api/videos/sync
 
 ## Development
 
+To build the Docker images locally or run the project natively:
+
 ```bash
+# Build Docker images locally
+docker compose up -d --build
+
+# Run natively (without Docker)
 # Install dependencies
 npm install
 pip install -r backend/requirements.txt
@@ -98,3 +112,8 @@ npm run dev
 # Run tests
 pytest backend/tests/ -v
 ```
+
+## Community & Governance
+
+- Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests.
+- For security vulnerabilities, please refer to [SECURITY.md](SECURITY.md).
