@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-04-06
+
+### Added
+- **M3U Playlist Endpoint**: `GET /api/m3u` generates an M3U playlist for Infuse, VLC, and other IPTV players. Supports `?channel_id=X` and `?days=N` filters. Apple TV devices automatically receive HLS HEVC via the existing redirect.
+- **`FEEDRSTREAM_BASE_URL` env var**: Configures the base URL used in M3U stream entries. Falls back to the request host if not set.
+- **Copy Stream URL**: Button in the video player (left of "Mark as watched") copies the direct `/api/stream/mp4` URL to clipboard — paste into MPV, Infuse, or any external player.
+
+### Changed
+- **Mobile-friendly UI**: Player page buttons stack vertically on small screens and wrap correctly. Home page navigation links stack on mobile. Videos page header condensed — sync shows icon-only on mobile.
+
+### Maintenance
+- Updated all npm dependencies to latest versions, including major bumps: TypeScript 6, Vite 8 (`@vitejs/plugin-react` 6), jsdom 29.
+
 ## [0.1.0] - 2026-03-25
 
 ### Added

@@ -18,6 +18,7 @@ Routes:
   - /api/player/thumb      GET
   - /api/player/subtitle   GET
   - /api/player/sb         GET
+  - /api/m3u               GET
 """
 
 from __future__ import annotations
@@ -151,6 +152,7 @@ logger = logging.getLogger("feedrstream")
 
 DATABASE_PATH = os.environ.get("DATABASE_PATH", "/app/data/feedrstream.db")
 PLAYER_URL = os.environ.get("PLAYER_URL", "http://localhost:5000")
+FEEDRSTREAM_BASE_URL = os.environ.get("FEEDRSTREAM_BASE_URL", "")
 
 # Configurable cleanup / sync thresholds (days)
 CLEANUP_WATCHED_DAYS = int(os.environ.get("CLEANUP_WATCHED_DAYS", "3"))
@@ -1473,6 +1475,50 @@ async def player_sb(v: str = Query(...)):
         return resp.json()
     except Exception:
         return []
+
+# ===================================================================
+#  M3U playlist endpoint (Infuse / IPTV)
+# ===================================================================
+
+@app.get("/api/m3u")
+def generate_m3u(
+    request: Request,
+    channel_id: str = "",
+    days: Optional[int] = Query(default=None, ge=1),
+):
+    """Generate an M3U playlist for use with Infuse or any IPTV player."""
+    base_url = FEEDRSTREAM_BASE_URL.rstrip("/") if FEEDRSTREAM_BASE_URL else str(request.base_url).rstrip("/")
+
+    clauses: list[str] = []
+    params: list[Any] = []
+
+    if channel_id:
+        clauses.append("v.channelId = ?")
+        params.append(channel_id)
+    if days is not None:
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+        clauses.append("v.publishedAt >= ?")
+        params.append(cutoff)
+
+    where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
+
+    with _db() as conn:
+        sql = f"""
+            SELECT v.id, v.title, c.name AS channel_name
+            FROM Video v
+            JOIN Channel c ON v.channelId = c.id
+            {where}
+            ORDER BY v.publishedAt DESC
+        """
+        rows = conn.execute(sql, params).fetchall()
+
+    lines = ["#EXTM3U"]
+    for r in rows:
+        lines.append(f'#EXTINF:-1,{r["channel_name"]} - {r["title"]}')
+        lines.append(f'{base_url}/api/stream/mp4?v={r["id"]}')
+
+    return Response(content="\n".join(lines) + "\n", media_type="audio/x-mpegurl")
+
 
 # ===================================================================
 #  Static file serving for Vite production build

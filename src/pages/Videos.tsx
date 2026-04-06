@@ -133,21 +133,21 @@ export default function Videos() {
         <div className="min-h-screen bg-background">
             {/* Header */}
             <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md border-b border-muted/50">
-                <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-4">
+                <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-3 min-w-0">
                         <Link
                             to="/"
-                            className="text-muted-foreground hover:text-foreground transition-colors"
+                            className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
                         >
-                            ← Home
+                            ←
                         </Link>
-                        <h1 className="text-2xl font-bold">Videos</h1>
-                        <span className="text-sm text-muted-foreground">
-                            {isLoading ? "..." : `${total} videos`}
+                        <h1 className="text-xl font-bold truncate">Videos</h1>
+                        <span className="text-sm text-muted-foreground flex-shrink-0">
+                            {isLoading ? "" : `${total}`}
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 flex-shrink-0">
                         <button
                             onClick={handleSync}
                             disabled={isSyncing}
@@ -156,7 +156,7 @@ export default function Videos() {
                             <svg className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                             </svg>
-                            {isSyncing ? "Syncing..." : "Sync"}
+                            <span className="hidden sm:inline">{isSyncing ? "Syncing..." : "Sync"}</span>
                         </button>
                         <FilterLink
                             to="/videos"

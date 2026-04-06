@@ -14,6 +14,7 @@ services:
       # - CLEANUP_WATCHED_DAYS=3
       # - CLEANUP_OLD_DAYS=90
       # - SYNC_WINDOW_DAYS=14
+      # - FEEDRSTREAM_BASE_URL=http://your-server-ip:8000
     restart: always
     depends_on:
       - player

@@ -9,8 +9,11 @@ FeedrStream is a lightweight, locally hosted (Docker) YouTube subscription manag
 - **Video Proxy**: Stream directly via backend `yt-dlp` proxy (no ads, no tracking)
 - **Subscription Management**: Import subscriptions from Google Takeout
 - **HLS HEVC Transcoding**: On-the-fly transcoding for Apple devices (iOS, Apple TV)
+- **M3U Playlist**: `/api/m3u` endpoint for Infuse, VLC, and other IPTV players
+- **Copy Stream URL**: Copy a direct stream URL for any video from the player page
 - **Health Monitoring**: `/api/health` endpoint with yt-dlp status tracking
 - **Resilient Streaming**: Retry + format fallback when YouTube changes APIs
+- **Mobile-friendly UI**: Responsive layout across all pages
 
 ## Architecture
 
@@ -58,6 +61,7 @@ Environment variables (set in `docker-compose.yml`):
 | `CLEANUP_WATCHED_DAYS` | `3` | Days before watched videos are removed |
 | `CLEANUP_OLD_DAYS` | `90` | Days before old unwatched videos are removed |
 | `SYNC_WINDOW_DAYS` | `14` | How many days back to sync from RSS feeds |
+| `FEEDRSTREAM_BASE_URL` | _(request host)_ | Base URL used in M3U stream entries (e.g. `http://192.168.1.10:8000`) |
 
 ## Usage
 
@@ -79,6 +83,19 @@ Videos sync automatically every 15 minutes. You can also trigger a sync manually
 - Click the **Sync** button on the Videos page
 - Or via API: `curl -X POST http://localhost:8000/api/videos/sync`
 
+### M3U Playlist (Infuse / VLC)
+
+Point your IPTV player to:
+```
+http://<your-host>:8000/api/m3u
+```
+
+Optional filters:
+- `?channel_id=UCxxxxxxx` — limit to one channel
+- `?days=7` — limit to videos published in the last N days
+
+> **Tip:** If accessing from another device (e.g. Apple TV), set `FEEDRSTREAM_BASE_URL=http://192.168.x.x:8000` in `docker-compose.yml` so the stream URLs in the playlist point to the correct host. Alternatively, just open the web UI via your IP address — the Copy Stream URL button in the player will automatically use the right host.
+
 ### API Endpoints
 
 | Endpoint | Description |
@@ -92,6 +109,7 @@ Videos sync automatically every 15 minutes. You can also trigger a sync manually
 | `POST /api/videos/sync` | Trigger video sync |
 | `GET /api/stream?v=ID` | Resolve video stream |
 | `GET /api/stream/mp4?v=ID` | Universal MP4 stream (remuxed) |
+| `GET /api/m3u` | M3U playlist for IPTV players |
 
 
 ## Development

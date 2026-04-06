@@ -17,6 +17,7 @@ export default function PlayerById() {
     const [video, setVideo] = useState<VideoDetail | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [copied, setCopied] = useState(false);
     const markedWatchedRef = useRef(false);
 
     useEffect(() => {
@@ -126,13 +127,14 @@ export default function PlayerById() {
                 />
             </div>
 
-            <div className="max-w-[1600px] mx-auto px-6 py-6 bg-background border-t border-muted/30">
-                <div className="flex items-start justify-between gap-4">
+            <div className="max-w-[1600px] mx-auto px-4 py-4 sm:px-6 sm:py-6 bg-background border-t border-muted/30">
+                {/* Title + meta */}
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex-1 min-w-0">
-                        <h1 className="text-xl font-bold leading-tight">
+                        <h1 className="text-lg sm:text-xl font-bold leading-tight">
                             {video.title}
                         </h1>
-                        <div className="mt-2 flex items-center gap-3 text-sm text-muted-foreground">
+                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                             <Link
                                 to={`/videos?channel=${video.channel.id}`}
                                 className="font-medium text-foreground hover:underline"
@@ -141,39 +143,59 @@ export default function PlayerById() {
                             </Link>
                             <span>•</span>
                             <time dateTime={video.publishedAt}>
-                                {new Date(
-                                    video.publishedAt
-                                ).toLocaleDateString("en-US", {
+                                {new Date(video.publishedAt).toLocaleDateString("en-US", {
                                     year: "numeric",
                                     month: "long",
                                     day: "numeric",
                                 })}
                             </time>
                             {video.isWatched && (
-                                <>
-                                    <span>•</span>
-                                    <span className="text-green-400 text-xs">
-                                        ✓ Watched
-                                    </span>
-                                </>
+                                <span className="text-green-400 text-xs">✓ Watched</span>
                             )}
                         </div>
                     </div>
-                    <div className="flex items-center gap-3 flex-shrink-0">
+
+                    {/* Action buttons */}
+                    <div className="flex flex-wrap gap-2 sm:flex-nowrap sm:gap-3 sm:flex-shrink-0">
+                        <button
+                            onClick={() => {
+                                const url = `${window.location.origin}/api/stream/mp4?v=${videoId}`;
+                                navigator.clipboard.writeText(url).then(() => {
+                                    setCopied(true);
+                                    setTimeout(() => setCopied(false), 2000);
+                                });
+                            }}
+                            className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors border bg-muted/50 text-muted-foreground border-muted hover:text-foreground hover:border-foreground/50"
+                        >
+                            {copied ? (
+                                <>
+                                    <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                                    </svg>
+                                    Copied!
+                                </>
+                            ) : (
+                                <>
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                    </svg>
+                                    Copy stream URL
+                                </>
+                            )}
+                        </button>
                         <button
                             onClick={toggleWatched}
-                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors border ${video.isWatched
-                                ? "bg-green-500/10 text-green-400 border-green-500/30 hover:bg-green-500/20"
-                                : "bg-muted/50 text-muted-foreground border-muted hover:text-foreground hover:border-foreground/50"
-                                }`}
+                            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors border ${
+                                video.isWatched
+                                    ? "bg-green-500/10 text-green-400 border-green-500/30 hover:bg-green-500/20"
+                                    : "bg-muted/50 text-muted-foreground border-muted hover:text-foreground hover:border-foreground/50"
+                            }`}
                         >
-                            {video.isWatched
-                                ? "✓ Watched"
-                                : "Mark as watched"}
+                            {video.isWatched ? "✓ Watched" : "Mark as watched"}
                         </button>
                         <Link
                             to="/videos"
-                            className="px-4 py-2 rounded-full text-sm text-muted-foreground border border-muted hover:text-foreground hover:border-foreground/50 transition-colors"
+                            className="flex items-center px-4 py-2 rounded-full text-sm text-muted-foreground border border-muted hover:text-foreground hover:border-foreground/50 transition-colors"
                         >
                             ← Back
                         </Link>

@@ -1,48 +1,42 @@
-# FeedrStream v0.1.0
+# FeedrStream v0.2.0
 
-Welcome to the first public release of **FeedrStream** — a lightweight, self-hosted YouTube subscription manager and player.
+## What's New
 
-## What is FeedrStream?
+### M3U Playlist for Infuse and IPTV Players
 
-FeedrStream fetches your YouTube subscriptions via RSS and plays videos directly using `yt-dlp`, with no ads, no tracking, and no pre-downloading. It runs entirely on your own hardware via Docker Compose.
+A new `GET /api/m3u` endpoint generates an M3U playlist that can be added directly to Infuse, VLC, or any IPTV-compatible player.
 
-## Key Features
+```
+http://<your-host>:8000/api/m3u
+http://<your-host>:8000/api/m3u?days=7
+http://<your-host>:8000/api/m3u?channel_id=UCxxxxxxx
+```
 
-**Player & Streaming**
-- Ad-free, tracking-free playback via `yt-dlp` stream proxy
-- HLS transcoding for iOS and Apple TV (FFmpeg) with format fallback
-- Universal MP4 stream endpoint for broad device compatibility
-- Backend tracks watched status; manual toggle in player
+Apple TV devices automatically receive native HLS HEVC playback — no extra configuration needed.
 
-**Subscription Management**
-- Add channels by `@handle`, full YouTube URL, or channel ID
-- Import all subscriptions at once from Google Takeout (CSV or JSON)
-- Videos sync automatically every 15 minutes via background cron
-- Manual sync button on the Videos page
+A new `FEEDRSTREAM_BASE_URL` environment variable lets you set the host used in playlist stream entries (useful when accessing from other devices on your network).
 
-**Reliability & Observability**
-- Retry logic and format fallback chains for resilient streaming
-- `/api/health` endpoint with yt-dlp version and uptime
-- `/api/errors` endpoint with recent warning/error log
-- `yt-dlp` updates automatically every night
+### Copy Stream URL
 
-## Installation
+The video player now has a **Copy stream URL** button (left of "Mark as watched"). It copies the direct `/api/stream/mp4` URL for that video to your clipboard — paste it into MPV, Infuse, or any external player to watch a single video without going through the full playlist.
+
+### Mobile-Friendly UI
+
+The player page, home page, and videos header have been updated to work properly on small screens:
+- Player action buttons stack vertically on mobile and wrap when needed
+- Home page navigation links stack on mobile
+- Videos header sync button shows icon-only on small screens
+
+## Upgrade
 
 ```bash
-git clone https://github.com/jessepesse/FeedrStream.git
-cd FeedrStream
+docker compose pull
 docker compose up -d
 ```
 
-Open `http://localhost:8000` and add your first channel on the `/channels` page.
+## Full Changelog
 
-## Architecture
-
-| Service | Description |
-|---------|-------------|
-| `app` | FastAPI backend + Vite SPA (port 8000) |
-| `cron` | RSS sync (15 min) + yt-dlp update (nightly) |
-| `player` | yt-dlp web player proxy |
+See [CHANGELOG.md](CHANGELOG.md) for the complete list of changes.
 
 ## License
 
